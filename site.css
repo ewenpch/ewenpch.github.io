@@ -1,0 +1,160 @@
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#e9e8e4,#0d0e10);
+  --ink:light-dark(#141518,#eeeef0);
+  --soft:light-dark(#4a4d55,#a6a8b0);
+  --glass:light-dark(rgba(255,255,255,.52),rgba(28,30,36,.48));
+  --glass2:light-dark(rgba(255,255,255,.72),rgba(40,43,50,.62));
+  --edge:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.14));
+  --hi:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.22));
+  --shade:light-dark(rgba(30,32,40,.10),rgba(0,0,0,.45));
+  --cobalt:#3152f5;
+  --coral:#ff5a3c;
+  --sand:#f3c24b;
+  --accent:light-dark(#d93a1c,#ff7a5e);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:inherit}
+code,.mono{font-family:"Geist Mono",ui-monospace,Menlo,Consolas,monospace}
+
+/* Formes de fond : dérive lente, transform seulement */
+.field{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.field i{position:absolute;border-radius:50%;display:block}
+.field .a{width:62vmax;height:62vmax;left:-18vmax;top:-22vmax;background:radial-gradient(circle at 40% 40%,var(--cobalt),color-mix(in oklab,var(--cobalt) 40%,transparent) 55%,transparent 70%);opacity:.85}
+.field .b{width:46vmax;height:46vmax;right:-14vmax;top:18vh;background:radial-gradient(circle at 50% 50%,var(--coral),color-mix(in oklab,var(--coral) 35%,transparent) 55%,transparent 70%);opacity:.75}
+.field .c{width:34vmax;height:34vmax;left:22vw;bottom:-16vmax;background:radial-gradient(circle,var(--sand),transparent 68%);opacity:.55}
+.field i{will-change:transform}
+.field .a{animation:da 38s ease-in-out infinite alternate}
+.field .b{animation:db 46s ease-in-out infinite alternate}
+.field .c{animation:dc 32s ease-in-out infinite alternate}
+@keyframes da{0%{transform:translate(0,0) scale(1)}50%{transform:translate(14vw,10vh) scale(1.08)}100%{transform:translate(6vw,26vh) scale(.95)}}
+@keyframes db{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-18vw,22vh) scale(.92)}100%{transform:translate(-6vw,-8vh) scale(1.1)}}
+@keyframes dc{0%{transform:translate(0,0)}50%{transform:translate(-20vw,-18vh)}100%{transform:translate(16vw,-6vh)}}
+@media (prefers-reduced-motion:reduce){.field i{animation:none}}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]) .field i{opacity:.5}}
+:root[data-theme=light] .field i{opacity:.5}
+
+.glass{
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(26px) saturate(170%);
+  backdrop-filter:blur(26px) saturate(170%);
+  border:1px solid var(--edge);
+  border-radius:22px;
+  box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 rgba(255,255,255,.04),0 18px 40px -18px var(--shade);
+}
+
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+
+/* Barre de navigation */
+header{position:sticky;top:12px;z-index:5;margin-top:12px}
+nav{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 18px;border-radius:999px}
+nav .me{font-weight:600;margin-right:auto;text-decoration:none;white-space:nowrap}
+nav .links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav .links a{flex:none;text-decoration:none;padding:9px 14px;border-radius:999px;color:var(--soft);font-size:15px}
+nav .links a:hover,nav .links a:focus-visible{color:var(--ink);background:var(--glass2);outline:none}
+@media(max-width:560px){nav .me{display:none}nav{padding-left:8px}}
+
+/* En-tête */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(48px,9vh,110px) clamp(40px,7vh,80px)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(40px,6vw,64px);line-height:1.02;letter-spacing:-.025em;margin:0 0 20px;font-weight:700}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:34em;margin:0 0 28px}
+.lead strong{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:500}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.main:hover{opacity:.88}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.status{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--soft);margin-bottom:22px;padding:6px 14px 6px 10px;border-radius:999px}
+.status b{width:8px;height:8px;border-radius:50%;background:#2fbf71;box-shadow:0 0 0 4px rgba(47,191,113,.18)}
+
+/* Fenêtre de code */
+.win{overflow:hidden;border-radius:20px}
+.win .bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--edge)}
+.win .bar i{width:11px;height:11px;border-radius:50%;background:var(--soft);opacity:.35}
+.win .bar span{margin-left:10px;font-size:13px;color:var(--soft)}
+.win pre{margin:0;tab-size:3;padding:18px 20px 22px;font-size:13.5px;line-height:1.7;overflow-x:auto}
+.k{color:light-dark(#2a45d8,#8ea2ff)}.s{color:var(--accent)}.c{color:var(--soft)}.f{color:light-dark(#8a5a00,#f3c24b)}
+.win .foot{padding:12px 20px;border-top:1px solid var(--edge);font-size:14px;color:var(--soft)}
+
+/* Sections */
+section{padding-block:clamp(40px,7vw,88px)}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+.sub{color:var(--soft);margin:0 0 28px;max-width:40em}
+
+/* Filtres */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:999px;color:var(--soft);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:transparent;box-shadow:none}
+.filters button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.filters small{font-size:13px;opacity:.7;margin-left:4px}
+
+/* Cartes projet */
+.grid{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:16px}
+.card{padding:24px;display:flex;flex-direction:column;gap:12px}
+.card.big{grid-column:span 2}
+@media(max-width:760px){.card.big{grid-column:auto}}
+.meta{font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:4px 12px}
+.card h3{font-size:22px;line-height:1.15;margin:0;letter-spacing:-.01em}
+.card p{margin:0}
+.card ul{margin:0;padding-left:18px}
+.card li{margin:2px 0}
+.role{font-size:15px;padding:10px 14px;border-radius:14px;background:var(--glass2);border:1px solid var(--edge)}
+.role b{font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--edge);color:var(--soft)}
+.card .go{font-size:15px;font-weight:500;text-decoration:none;color:var(--accent)}
+.card .go:hover{text-decoration:underline}
+.todo{font-size:14px;color:light-dark(#8a5a00,#f3c24b);border-left:2px solid currentColor;padding-left:10px}
+
+/* Parcours */
+.steps{display:grid;gap:12px}
+.step{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:20px 24px}
+@media(max-width:560px){.step{grid-template-columns:minmax(0,1fr);gap:4px}}
+.step .when{color:var(--soft);font-size:15px}
+.step h3{margin:0 0 2px;font-size:19px}
+.step p{margin:0;color:var(--soft)}
+.step.now{border-color:color-mix(in oklab,var(--accent) 55%,var(--edge))}
+
+/* Compétences */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.skills div{padding:22px 24px}
+.skills h3{margin:0 0 10px;font-size:17px}
+.skills p{margin:0;color:var(--soft)}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;padding:clamp(24px,4vw,44px);align-items:center}
+@media(max-width:760px){.contact{grid-template-columns:minmax(0,1fr)}}
+.contact h2{margin-bottom:12px}
+.contact dl{margin:0;display:grid;gap:14px}
+.contact dt{font-size:14px;color:var(--soft)}
+.contact dd{margin:0;font-size:18px;font-weight:500;overflow-wrap:anywhere}
+footer{padding-block:28px 40px;color:var(--soft);font-size:14px}
+
+/* Survol : reflet qui suit la souris, léger soulèvement. Le texte ne bouge pas de place. */
+.card,.step,.skills div,.contact,.win{position:relative;isolation:isolate}
+.card::before,.step::before,.skills div::before,.contact::before,.win::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),light-dark(rgba(255,255,255,.75),rgba(255,255,255,.09)),transparent 65%)}
+.card,.step,.skills div{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+@media (hover:hover){
+  .card:hover,.step:hover,.skills div:hover{transform:translateY(-3px);border-color:light-dark(#fff,rgba(255,255,255,.28));box-shadow:inset 0 1px 0 var(--hi),0 26px 50px -22px var(--shade)}
+  .card:hover::before,.step:hover::before,.skills div:hover::before,.contact:hover::before,.win:hover::before{opacity:1}
+  .card:hover .tags span{color:var(--ink)}
+  .tags span{transition:color .2s}
+  .btn{transition:transform .2s ease,opacity .2s}
+  .btn:hover{transform:translateY(-1px)}
+  .filters button{transition:background .2s,color .2s}
+  .filters button[aria-pressed=false]:hover{color:var(--ink);background:var(--glass2)}
+}
+@media (prefers-reduced-motion:reduce){.card,.step,.skills div,.btn{transition:none}.card:hover,.step:hover,.skills div:hover,.btn:hover{transform:none}}
+/* Déformation liquide : réfraction du fond sous le verre (Chromium) et rebond élastique des pastilles */
+.lens{-webkit-backdrop-filter:url(#liquid) blur(26px) saturate(170%);backdrop-filter:url(#liquid) blur(26px) saturate(170%)}
+.squish{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.squish.on{transition-duration:.12s;transition-timing-function:ease-out}
+@media (prefers-reduced-motion:reduce){.squish{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:var(--glass2)}}

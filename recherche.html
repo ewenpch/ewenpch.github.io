@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recherche et stage, S5</title>
+<meta name="claude:search" content="Page de portfolio d'étudiant pour le semestre 5 : le stage en laboratoire ajouté au profil technique, et une infographie sur la recherche scientifique (où elle se fait, son cycle de vérification, le regard personnel de l'étudiant). Même style en verre dépoli que le reste du portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.intro{padding-block:clamp(40px,8vh,96px) clamp(20px,4vh,40px);max-width:52em}
+.intro h1{margin-bottom:16px}
+
+/* Stage */
+.stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+.stage .card h3{font-size:24px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:4px 0}
+.facts div{padding:14px 16px;border-radius:16px;background:var(--glass2);border:1px solid var(--edge)}
+.facts b{display:block;font-size:30px;line-height:1.05;letter-spacing:-.02em}
+.facts span{font-size:14px;color:var(--soft)}
+.learned{display:grid;gap:10px}
+.learned div{padding:16px 18px}
+.learned h4{margin:0 0 4px;font-size:16px}
+.learned p{margin:0;color:var(--soft);font-size:15px}
+.learned .quote{color:var(--ink);font-size:17px}
+
+/* Infographie */
+.poster{padding:clamp(20px,3.5vw,44px);border-radius:28px}
+.poster > h3{font-size:clamp(26px,3.4vw,38px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px}
+.poster > .sub{margin-bottom:28px}
+.row{display:grid;gap:16px;margin-bottom:16px}
+.r3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.r2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:820px){.r3,.r2{grid-template-columns:minmax(0,1fr)}}
+.tile{padding:20px 22px;border-radius:20px;background:var(--glass2);border:1px solid var(--edge)}
+.tile h4{margin:0 0 6px;font-size:18px;line-height:1.2}
+.tile p{margin:0;color:var(--soft);font-size:15px}
+.tile .ex{margin-top:10px;font-size:14px;color:var(--ink)}
+.place{position:relative;padding-top:64px}
+.place svg{position:absolute;top:18px;left:22px;width:34px;height:34px}
+
+.loop{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center;padding:24px;border-radius:22px;background:var(--glass2);border:1px solid var(--edge);margin-bottom:16px}
+@media(max-width:820px){.loop{grid-template-columns:minmax(0,1fr)}}
+.loop svg{width:100%;height:auto;display:block;max-width:520px;margin:0 auto}
+.loop svg text{font:600 15px Geist,system-ui,sans-serif;fill:var(--ink)}
+.loop svg .small{font-weight:400;font-size:12.5px;fill:var(--soft)}
+.loop h4{font-size:22px;margin:0 0 8px;line-height:1.15}
+.loop p{margin:0 0 10px;color:var(--soft)}
+.loop strong{color:var(--ink)}
+
+.scale{margin-top:8px}
+.scale .bar{position:relative;height:12px;border-radius:999px;background:linear-gradient(90deg,var(--cobalt),var(--coral));margin:18px 0 8px}
+.scale .bar i{position:absolute;top:50%;width:24px;height:24px;border-radius:50%;transform:translate(-50%,-50%);background:var(--bg);border:3px solid var(--ink)}
+.scale .ends{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);gap:12px}
+.quote{font-size:clamp(18px,2vw,22px);line-height:1.4;margin:0;font-weight:500}
+.poster .todo{margin-top:10px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="liquid" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="4" result="n"/>
+    <feOffset id="lq-off" in="n" dx="0" dy="0" result="m"/>
+    <feDisplacementMap id="lq-map" in="SourceGraphic" in2="m" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<div class="field" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i></div>
+
+<div class="wrap">
+  <header>
+    <nav class="glass" aria-label="Navigation principale">
+      <a class="me" href="index.html">Ewen Pichoff</a>
+      <div class="links">
+        <a href="index.html#projets">Projets</a>
+        <a href="#stage">Stage</a>
+        <a href="#infographie">Infographie</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="intro">
+      <div class="status glass"><b></b>Portfolio, semestre 5</div>
+      <h1>Mon stage en laboratoire, et ce que j'ai compris de la recherche</h1>
+      <p class="lead">J'ai fait mon stage au LIUM, un laboratoire public de recherche en informatique. Cette page complète mon profil technique avec ce stage, puis présente sous forme d'infographie ma vision de la recherche.</p>
+    </div>
+
+    <section id="stage">
+      <h2>Le stage dans mon profil technique</h2>
+      <p class="sub">Huit semaines dans une équipe internationale, sur un projet européen.</p>
+      <div class="stage">
+        <article class="card glass">
+          <div class="meta"><span>Juillet à août 2026</span><span>LIUM, CERIUM de Laval</span></div>
+          <h3>Projet européen MIXAP</h3>
+          <p>MIXAP est un outil d'auteur de réalité augmentée pour les enseignants et les apprenants. Il fonctionne en ligne et hors ligne, sur smartphone, tablette et ordinateur. J'étais chargé de l'automatisation des tests et d'une étude pour un module d'onboarding.</p>
+          <div class="facts">
+            <div><b>35</b><span>scripts de tests automatisés</span></div>
+            <div><b>8</b><span>semaines de stage</span></div>
+            <div><b>EN</b><span>langue de travail de l'équipe</span></div>
+          </div>
+          <ul>
+            <li>Écriture des tests sous Robot Framework, y compris des scénarios avec un réseau coupé</li>
+            <li>Refactoring de la suite de tests existante et de sa documentation</li>
+            <li>Correction des tests de glisser-déposer, en ciblant les éléments par attribut data-id</li>
+            <li>Comparatif de bibliothèques pour un module d'onboarding interactif</li>
+          </ul>
+          <div class="tags"><span>Robot Framework</span><span>Selenium</span><span>Vue.js</span><span>Vite</span><span>RxDB</span><span>Supabase</span><span>GitHub Issues</span></div>
+          <a class="go" href="https://github.com/ewenpch/MIXAP_tests">Voir les tests</a>
+        </article>
+        <div class="learned">
+          <div class="glass"><h4>Tester une application hors ligne</h4><p>Simuler une coupure réseau dans un test et vérifier que l'application continue de fonctionner avec ses données locales.</p></div>
+          <div class="glass"><h4>Reprendre du code existant</h4><p>Comprendre une suite de tests écrite par d'autres, la réorganiser et la documenter pour la suite du projet.</p></div>
+          <div class="glass"><h4>Travailler en anglais</h4><p>Échanges, tickets et documentation en anglais avec une équipe de plusieurs pays.</p></div>
+          <div class="glass"><h4>Comparer avant de choisir</h4><p>Évaluer plusieurs bibliothèques sur des critères précis avant d'en proposer une.</p></div>
+          <div class="glass" style="border-color:color-mix(in oklab,var(--accent) 55%,var(--edge))"><h4>Ce que je retiens</h4><p class="quote">Le travail en recherche garde une structure très proche de celle d'une entreprise, avec beaucoup d'autonomie, et c'est ce que j'apprécie le plus.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="infographie">
+      <h2>Infographie : la recherche, vue par un étudiant en informatique</h2>
+      <p class="sub">D'après ce que j'ai vu au laboratoire pendant mon stage.</p>
+
+      <figure class="poster glass" style="margin:0">
+        <h3>Une connaissance qu'on peut vérifier</h3>
+        <p class="sub">La recherche ne produit pas seulement des résultats : elle donne aussi tout ce qu'il faut pour que n'importe qui puisse refaire l'expérience et les vérifier.</p>
+
+        <div class="row r3">
+          <div class="tile place">
+            <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M3 31h28M5 31V14h24v17M3 14 17 4l14 10" fill="none" stroke="var(--cobalt)" stroke-width="2.4" stroke-linejoin="round"/><path d="M10 18v9M17 18v9M24 18v9" stroke="var(--cobalt)" stroke-width="2.4"/></svg>
+            <h4>Laboratoires publics</h4>
+            <p>Dans les universités, avec des enseignants-chercheurs, des doctorants et des ingénieurs.</p>
+            <p class="ex">Exemple vécu : le LIUM, laboratoire d'informatique de Le Mans Université, où j'ai fait mon stage.</p>
+          </div>
+          <div class="tile place">
+            <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="12" cy="17" r="9" fill="none" stroke="var(--coral)" stroke-width="2.4"/><circle cx="22" cy="17" r="9" fill="none" stroke="var(--coral)" stroke-width="2.4"/></svg>
+            <h4>LabCom</h4>
+            <p>Un laboratoire commun entre une équipe de recherche publique et une entreprise, souvent une PME, financé en partie par l'ANR.</p>
+          </div>
+          <div class="tile place">
+            <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="4" y="9" width="26" height="20" rx="3" fill="none" stroke="var(--sand)" stroke-width="2.4"/><path d="M12 9V5h10v4M4 17h26" fill="none" stroke="var(--sand)" stroke-width="2.4"/></svg>
+            <h4>R&amp;D des grandes entreprises</h4>
+            <p>Des équipes internes qui cherchent des solutions nouvelles pour les produits de l'entreprise.</p>
+          </div>
+        </div>
+
+        <div class="loop">
+          <svg viewBox="0 0 520 440" role="img" aria-label="Cycle de la recherche : question, protocole, expérience, publication, relecture par les pairs, reproduction, puis nouvelle question">
+            <defs>
+              <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--soft)"/></marker>
+            </defs>
+            <g id="ring"></g>
+            <text x="260" y="212" text-anchor="middle" style="font-size:20px">Le cycle</text>
+            <text x="260" y="236" text-anchor="middle" class="small">chaque étape peut être vérifiée</text>
+          </svg>
+          <div>
+            <h4>La relecture par les pairs ferme la boucle</h4>
+            <p>Un article n'est publié dans une revue qu'après avoir été relu par d'autres chercheurs du domaine. S'ils trouvent une erreur, l'article est corrigé ou refusé.</p>
+            <p>Ensuite, d'autres équipes peuvent <strong>reproduire l'expérience</strong> à partir de l'article. Si elles obtiennent le même résultat, la connaissance est confirmée. Sinon, une nouvelle question se pose.</p>
+            <p>C'est un peu ce que j'ai fait à mon échelle avec mes tests automatisés : <strong>une expérience écrite pour être rejouée</strong> à l'identique par n'importe qui, et qui dit clairement si le résultat est le bon.</p>
+          </div>
+        </div>
+
+        <div class="row r2">
+          <div class="tile">
+            <h4>Mon contact avec la recherche</h4>
+            <p>Je n'ai pas suivi les ateliers d'initiation à la recherche. Ce que je connais de ce milieu vient de mon stage au LIUM : deux mois au sein d'une équipe qui travaillait sur un projet européen.</p>
+          </div>
+          <div class="tile">
+            <h4>Ce qui m'a plu</h4>
+            <p>Le calme du groupe, et la nouveauté de ce qu'on produisait : on construisait quelque chose qui n'existait pas encore.</p>
+          </div>
+        </div>
+
+        <div class="tile">
+          <h4>Moi et la recherche</h4>
+          <div class="scale">
+            <div class="bar"><i id="me" style="left:62%"></i></div>
+            <div class="ends"><span>Pas fait pour moi</span><span>J'aimerais y contribuer</span></div>
+          </div>
+          <p class="quote" style="margin-top:14px">Pourquoi pas, mais tout dépend du domaine. Je refuse par exemple de travailler sur tout ce qui peut avoir une utilité militaire.</p>
+        </div>
+      </figure>
+    </section>
+  </main>
+
+  <footer>Ewen Pichoff, 2026. <a href="index.html">Retour au portfolio</a></footer>
+</div>
+
+<script>
+{
+const steps = [
+  ["Question","ce qu'on cherche"],
+  ["Protocole","comment on teste"],
+  ["Expérience","on mesure"],
+  ["Publication","on décrit tout"],
+  ["Relecture","par les pairs"],
+  ["Reproduction","d'autres refont"]
+];
+const cx = 260, cy = 220, R = 165, n = steps.length;
+const pt = (i, r) => {
+  const a = -Math.PI / 2 + i * 2 * Math.PI / n;
+  return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+};
+let g = "";
+for (let i = 0; i < n; i++) {
+  const a0 = -Math.PI / 2 + i * 2 * Math.PI / n + .33, a1 = -Math.PI / 2 + (i + 1) * 2 * Math.PI / n - .33;
+  const p0 = [cx + R * Math.cos(a0), cy + R * Math.sin(a0)], p1 = [cx + R * Math.cos(a1), cy + R * Math.sin(a1)];
+  g += `<path d="M${p0[0].toFixed(1)} ${p0[1].toFixed(1)} A${R} ${R} 0 0 1 ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}" fill="none" stroke="var(--soft)" stroke-width="2" marker-end="url(#ar)" opacity=".7"/>`;
+}
+steps.forEach(([t, s], i) => {
+  const [x, y] = pt(i, R);
+  const col = i === 4 ? "var(--coral)" : "var(--cobalt)";
+  g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="54" fill="var(--bg)" stroke="${col}" stroke-width="${i === 4 ? 3 : 2}"/>`;
+  g += `<text x="${x.toFixed(1)}" y="${(y - 2).toFixed(1)}" text-anchor="middle">${t}</text>`;
+  g += `<text x="${x.toFixed(1)}" y="${(y + 16).toFixed(1)}" text-anchor="middle" class="small">${s}</text>`;
+});
+document.getElementById("ring").innerHTML = g;
+}
+</script>
+<script src="site.js"></script>
+</body>
+</html>
