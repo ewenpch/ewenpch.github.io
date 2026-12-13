@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ewen Pichoff, portfolio</title>
+<meta name="claude:search" content="Portfolio d'un étudiant en BUT Informatique : projets universitaires, stage, jeux Godot et projets personnels, avec parcours, compétences et contact. Style sombre ou clair avec des panneaux en verre dépoli posés sur de grandes formes de couleur qui dérivent lentement. Site vitrine personnel de développeur.">
+<meta name="description" content="Portfolio d'Ewen Pichoff, étudiant en BUT Informatique à l'IUT de Laval.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#e9e8e4,#0d0e10);
+  --ink:light-dark(#141518,#eeeef0);
+  --soft:light-dark(#4a4d55,#a6a8b0);
+  --glass:light-dark(rgba(255,255,255,.52),rgba(28,30,36,.48));
+  --glass2:light-dark(rgba(255,255,255,.72),rgba(40,43,50,.62));
+  --edge:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.14));
+  --hi:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.22));
+  --shade:light-dark(rgba(30,32,40,.10),rgba(0,0,0,.45));
+  --cobalt:#3152f5;
+  --coral:#ff5a3c;
+  --sand:#f3c24b;
+  --accent:light-dark(#d93a1c,#ff7a5e);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:inherit}
+code,.mono{font-family:"Geist Mono",ui-monospace,Menlo,Consolas,monospace}
+
+/* Formes de fond : dérive lente, transform seulement */
+.field{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.field i{position:absolute;border-radius:50%;display:block}
+.field .a{width:62vmax;height:62vmax;left:-18vmax;top:-22vmax;background:radial-gradient(circle at 40% 40%,var(--cobalt),color-mix(in oklab,var(--cobalt) 40%,transparent) 55%,transparent 70%);opacity:.85}
+.field .b{width:46vmax;height:46vmax;right:-14vmax;top:18vh;background:radial-gradient(circle at 50% 50%,var(--coral),color-mix(in oklab,var(--coral) 35%,transparent) 55%,transparent 70%);opacity:.75}
+.field .c{width:34vmax;height:34vmax;left:22vw;bottom:-16vmax;background:radial-gradient(circle,var(--sand),transparent 68%);opacity:.55}
+.field i{will-change:transform}
+.field .a{animation:da 38s ease-in-out infinite alternate}
+.field .b{animation:db 46s ease-in-out infinite alternate}
+.field .c{animation:dc 32s ease-in-out infinite alternate}
+@keyframes da{0%{transform:translate(0,0) scale(1)}50%{transform:translate(14vw,10vh) scale(1.08)}100%{transform:translate(6vw,26vh) scale(.95)}}
+@keyframes db{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-18vw,22vh) scale(.92)}100%{transform:translate(-6vw,-8vh) scale(1.1)}}
+@keyframes dc{0%{transform:translate(0,0)}50%{transform:translate(-20vw,-18vh)}100%{transform:translate(16vw,-6vh)}}
+@media (prefers-reduced-motion:reduce){.field i{animation:none}}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]) .field i{opacity:.5}}
+:root[data-theme=light] .field i{opacity:.5}
+
+.glass{
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(26px) saturate(170%);
+  backdrop-filter:blur(26px) saturate(170%);
+  border:1px solid var(--edge);
+  border-radius:22px;
+  box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 rgba(255,255,255,.04),0 18px 40px -18px var(--shade);
+}
+
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+
+/* Barre de navigation */
+header{position:sticky;top:12px;z-index:5;margin-top:12px}
+nav{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 18px;border-radius:999px}
+nav .me{font-weight:600;margin-right:auto;text-decoration:none;white-space:nowrap}
+nav .links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav .links a{flex:none;text-decoration:none;padding:9px 14px;border-radius:999px;color:var(--soft);font-size:15px}
+nav .links a:hover,nav .links a:focus-visible{color:var(--ink);background:var(--glass2);outline:none}
+@media(max-width:560px){nav .me{display:none}nav{padding-left:8px}}
+
+/* En-tête */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(48px,9vh,110px) clamp(40px,7vh,80px)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(40px,6vw,64px);line-height:1.02;letter-spacing:-.025em;margin:0 0 20px;font-weight:700}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:34em;margin:0 0 28px}
+.lead strong{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:500}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.main:hover{opacity:.88}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.status{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--soft);margin-bottom:22px;padding:6px 14px 6px 10px;border-radius:999px}
+.status b{width:8px;height:8px;border-radius:50%;background:#2fbf71;box-shadow:0 0 0 4px rgba(47,191,113,.18)}
+
+/* Fenêtre de code */
+.win{overflow:hidden;border-radius:20px}
+.win .bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--edge)}
+.win .bar i{width:11px;height:11px;border-radius:50%;background:var(--soft);opacity:.35}
+.win .bar span{margin-left:10px;font-size:13px;color:var(--soft)}
+.win pre{margin:0;tab-size:3;padding:18px 20px 22px;font-size:13.5px;line-height:1.7;overflow-x:auto}
+.k{color:light-dark(#2a45d8,#8ea2ff)}.s{color:var(--accent)}.c{color:var(--soft)}.f{color:light-dark(#8a5a00,#f3c24b)}
+.win .foot{padding:12px 20px;border-top:1px solid var(--edge);font-size:14px;color:var(--soft)}
+
+/* Sections */
+section{padding-block:clamp(40px,7vw,88px)}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+.sub{color:var(--soft);margin:0 0 28px;max-width:40em}
+
+/* Filtres */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:999px;color:var(--soft);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:transparent;box-shadow:none}
+.filters button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.filters small{font-size:13px;opacity:.7;margin-left:4px}
+
+/* Cartes projet */
+.grid{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:16px}
+.card{padding:24px;display:flex;flex-direction:column;gap:12px}
+.card.big{grid-column:span 2}
+@media(max-width:760px){.card.big{grid-column:auto}}
+.meta{font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:4px 12px}
+.card h3{font-size:22px;line-height:1.15;margin:0;letter-spacing:-.01em}
+.card p{margin:0}
+.card ul{margin:0;padding-left:18px}
+.card li{margin:2px 0}
+.role{font-size:15px;padding:10px 14px;border-radius:14px;background:var(--glass2);border:1px solid var(--edge)}
+.role b{font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--edge);color:var(--soft)}
+.card .go{font-size:15px;font-weight:500;text-decoration:none;color:var(--accent)}
+.card .go:hover{text-decoration:underline}
+.todo{font-size:14px;color:light-dark(#8a5a00,#f3c24b);border-left:2px solid currentColor;padding-left:10px}
+
+/* Parcours */
+.steps{display:grid;gap:12px}
+.step{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:20px 24px}
+@media(max-width:560px){.step{grid-template-columns:minmax(0,1fr);gap:4px}}
+.step .when{color:var(--soft);font-size:15px}
+.step h3{margin:0 0 2px;font-size:19px}
+.step p{margin:0;color:var(--soft)}
+.step.now{border-color:color-mix(in oklab,var(--accent) 55%,var(--edge))}
+
+/* Compétences */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.skills div{padding:22px 24px}
+.skills h3{margin:0 0 10px;font-size:17px}
+.skills p{margin:0;color:var(--soft)}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;padding:clamp(24px,4vw,44px);align-items:center}
+@media(max-width:760px){.contact{grid-template-columns:minmax(0,1fr)}}
+.contact h2{margin-bottom:12px}
+.contact dl{margin:0;display:grid;gap:14px}
+.contact dt{font-size:14px;color:var(--soft)}
+.contact dd{margin:0;font-size:18px;font-weight:500;overflow-wrap:anywhere}
+footer{padding-block:28px 40px;color:var(--soft);font-size:14px}
+
+/* Survol : reflet qui suit la souris, léger soulèvement. Le texte ne bouge pas de place. */
+.card,.step,.skills div,.contact,.win{position:relative;isolation:isolate}
+.card::before,.step::before,.skills div::before,.contact::before,.win::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),light-dark(rgba(255,255,255,.75),rgba(255,255,255,.09)),transparent 65%)}
+.card,.step,.skills div{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+@media (hover:hover){
+  .card:hover,.step:hover,.skills div:hover{transform:translateY(-3px);border-color:light-dark(#fff,rgba(255,255,255,.28));box-shadow:inset 0 1px 0 var(--hi),0 26px 50px -22px var(--shade)}
+  .card:hover::before,.step:hover::before,.skills div:hover::before,.contact:hover::before,.win:hover::before{opacity:1}
+  .card:hover .tags span{color:var(--ink)}
+  .tags span{transition:color .2s}
+  .btn{transition:transform .2s ease,opacity .2s}
+  .btn:hover{transform:translateY(-1px)}
+  .filters button{transition:background .2s,color .2s}
+  .filters button[aria-pressed=false]:hover{color:var(--ink);background:var(--glass2)}
+}
+@media (prefers-reduced-motion:reduce){.card,.step,.skills div,.btn{transition:none}.card:hover,.step:hover,.skills div:hover,.btn:hover{transform:none}}
+/* Déformation liquide : réfraction du fond sous le verre (Chromium) et rebond élastique des pastilles */
+.lens{-webkit-backdrop-filter:url(#liquid) blur(26px) saturate(170%);backdrop-filter:url(#liquid) blur(26px) saturate(170%)}
+.squish{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.squish.on{transition-duration:.12s;transition-timing-function:ease-out}
+@media (prefers-reduced-motion:reduce){.squish{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:var(--glass2)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="liquid" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="4" result="n"/>
+    <feOffset id="lq-off" in="n" dx="0" dy="0" result="m"/>
+    <feDisplacementMap id="lq-map" in="SourceGraphic" in2="m" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<div class="field" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i></div>
+
+<div class="wrap">
+  <header>
+    <nav class="glass" aria-label="Navigation principale">
+      <a class="me" href="#top">Ewen Pichoff</a>
+      <div class="links">
+        <a href="#projets">Projets</a>
+        <a href="#parcours">Parcours</a>
+        <a href="#competences">Compétences</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <div class="status glass"><b></b>Stage full-stack recherché dès le 22 mars 2027, 14 à 16 semaines</div>
+        <h1>Ewen Pichoff</h1>
+        <p class="lead">Étudiant en <strong>BUT Informatique</strong> à l'IUT de Laval, parcours Réalisation d'applications. Je fais du web (PHP, Vue, React, FastAPI), des tests automatisés, et des jeux sous Godot sur mon temps libre.</p>
+        <div class="cta">
+          <a class="btn main" href="#projets">Voir les projets</a>
+          <a class="btn glass" href="https://github.com/ewenpch">GitHub</a>
+        </div>
+      </div>
+
+      <figure class="win glass" style="margin:0">
+        <div class="bar"><i></i><i></i><i></i><span class="mono">fishing-game / scripts/bobber.gd</span></div>
+<pre class="mono"><span class="k">func</span> <span class="f">_physics_process</span>(delta: <span class="k">float</span>) -> <span class="k">void</span>:
+	<span class="k">match</span> current_state :
+		BOBBER_STATE.IN_AIR :
+			<span class="k">pass</span>
+		BOBBER_STATE.IN_WATER :
+			<span class="f">_water_behavior</span>()
+		BOBBER_STATE.REELING :
+			<span class="f">_reel_behavior</span>()
+		BOBBER_STATE.BITE :
+			<span class="f">_bite_behavior</span>()
+
+<span class="k">func</span> <span class="f">_on_area_3d_area_entered</span>(area: Area3D) -> <span class="k">void</span>:
+	<span class="k">if</span> area.<span class="f">is_in_group</span>(<span class="s">"water"</span>) :
+		<span class="f">set_loot_table</span>( <span class="f">get_water_state</span>(area.<span class="f">get_groups</span>()) )
+		current_state = BOBBER_STATE.IN_WATER
+		gravity_scale = <span class="s">0.0</span></pre>
+        <figcaption class="foot">Le flotteur de mon jeu de pêche : une petite machine à états, et la table de butin choisie selon l'eau touchée.</figcaption>
+      </figure>
+    </div>
+
+    <section id="projets">
+      <h2>Projets</h2>
+      <p class="sub">Projets de cours, stage et projets personnels. Pour chacun, ce que j'ai fait moi, et le lien vers le code quand il est public.</p>
+      <div class="filters" id="filters" role="group" aria-label="Filtrer les projets"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section id="parcours">
+      <h2>Parcours</h2>
+      <p class="sub">Formation et expérience, du plus récent au plus ancien.</p>
+      <div class="steps" id="steps"></div>
+    </section>
+
+    <section id="competences">
+      <h2>Compétences</h2>
+      <p class="sub">Ce que j'ai utilisé en projet ou en stage, pas seulement vu en cours.</p>
+      <div class="skills" id="skills"></div>
+    </section>
+
+    <section id="contact">
+      <div class="contact glass">
+        <div>
+          <h2>Me contacter</h2>
+          <p class="sub" style="margin:0">Pour un stage, une question sur un projet, ou pour voir un dépôt privé.</p>
+        </div>
+        <dl>
+          <div><dt>Stage recherché</dt><dd>Développeur full-stack, à partir du 22 mars 2027, pour 14 à 16 semaines</dd></div>
+          <div><dt>E-mail</dt><dd><a href="mailto:ewen.pichoff.etu@univ-lemans.fr">ewen.pichoff.etu@univ-lemans.fr</a></dd></div>
+          <div><dt>GitHub</dt><dd><a href="https://github.com/ewenpch">github.com/ewenpch</a></dd></div>
+          <div><dt>Localisation</dt><dd>Laval et Rennes</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer>Ewen Pichoff, 2026. Site statique écrit à la main, hébergé sur GitHub Pages.</footer>
+</div>
+
+<script>
+{
+const P = [
+  {
+    t:"Assistant de lecture de contrats", cat:["univ"], 
+    when:"2026", team:"Équipe de 4",
+    d:"Application web qui explique un contrat (bail, travail, abonnement) en langage clair, en extrait les informations clés et signale les clauses à vérifier. Elle ne donne pas de conseil juridique.",
+    pts:["Dépôt de PDF avec validation (taille, pages, mot de passe, texte extractible)","Repères sans IA : montants, dates, durées et glossaire juridique","Explication d'une clause par un LLM appelé uniquement côté serveur","Comptes, sessions par cookie HttpOnly, historique par utilisateur"],
+    role:null,
+    stack:["React","TypeScript","Vite","Python","FastAPI","SQLite","Groq","pytest","Vitest"],
+    url:"https://github.com/ewenpch/r55-g6-legal-assistant"
+  },
+  {
+    t:"RADAR, visite des thermes en VR et AR", cat:["univ","jeu"], 
+    when:"2026", team:"SAE en équipe",
+    d:"Application pour casque Meta Quest qui fait visiter les thermes du Mans, soit en réalité virtuelle à partir d'un scan 3D, soit en réalité augmentée sur le vrai site.",
+    pts:["Calage du scan sur les vrais murs grâce à un QR code (OpenXR, suivi de marqueurs)","Le scan sert de masque : tuyaux, eau et vapeur cachés derrière les vrais murs","Trous creusés à la main dans les murs pour voir la circulation de l'eau, colorée selon sa température","Nuage de points animé et démo jouable sur PC sans casque"],
+    role:null,
+    stack:["Godot 4","GDScript","OpenXR","Meta Quest 3","Shaders"],
+    url:"https://github.com/SAE-RADAR/RADAR"
+  },
+  {
+    t:"MIXAP, tests automatisés", cat:["stage"],
+    when:"Juillet à août 2026", team:"Laboratoire LIUM, équipe internationale",
+    d:"MIXAP est un outil d'auteur de réalité augmentée pour enseignants et apprenants, utilisable en ligne et hors ligne. Stage de 8 semaines, en anglais.",
+    pts:["35 scripts de tests Robot Framework, dont des scénarios réseau coupé","Refactoring de la suite existante et de sa documentation","Correction des tests de glisser-déposer en ciblant les attributs data-id","Comparatif de bibliothèques pour un module d'onboarding"],
+    role:"Automatisation des tests et module d'onboarding",
+    stack:["Robot Framework","Selenium","Vue.js","Vite","RxDB","Supabase"],
+    url:"https://github.com/ewenpch/MIXAP_tests"
+  },
+  {
+    t:"Site du BDE ADIIL, refonte", cat:["univ"],
+    when:"Février à juin 2026", team:"Équipe de 3",
+    d:"Reprise du site du BDE écrit par d'anciens étudiants : audit, correction de la dette technique et passage à une architecture MVC.",
+    pts:["Audit qualité avec SonarQube","Rapports ergonomie, performance, sécurité et maintenabilité","Branches, revues de code et merge requests"],
+    role:"Refonte du panel admin",
+    stack:["PHP","JavaScript","API REST","MariaDB","SonarQube"],
+    url:"https://github.com/Yasco0ozeer213/Adiil2"
+  },
+  {
+    t:"Site du BDE ADIIL, première version", cat:["univ"],
+    when:"Octobre 2024", team:"Équipe de 3, 2 semaines",
+    d:"Site du BDE écrit de zéro en PHP natif, sans framework : comptes et rôles, boutique, chat en temps réel entre administrateurs.",
+    pts:[],
+    role:"Partie boutique",
+    stack:["PHP natif","MariaDB","JavaScript"],
+    url:"https://github.com/SAE-S3-grp-4/gobaleRepo"
+  },
+  {
+    t:"Qualité de code et tests", cat:["univ"],
+    when:"2026", team:"Ressource R5",
+    d:"Mise aux normes d'un petit site e-commerce React / Node : outils de qualité, hooks Git et intégration continue, avec une branche par fonctionnalité et des commits conventionnels.",
+    pts:["ESLint et Prettier configurés ensemble (front et back)","Husky et lint-staged : lint, format et tests Jest avant chaque commit","Lighthouse CI pour la performance et l'accessibilité"],
+    role:null,
+    stack:["ESLint","Prettier","Husky","lint-staged","Jest","Lighthouse CI"],
+    url:"https://github.com/ewenpch/code-quality-testing-evaluation"
+  },
+  {
+    t:"Game Collection", cat:["univ"],
+    when:"Mars 2026", team:"Projet de cours",
+    d:"Application web pour gérer sa bibliothèque de jeux vidéo : catalogue avec recherche, collection personnelle, profil et classement des joueurs.",
+    pts:[],
+    role:null,
+    stack:["PHP","MVC maison","MariaDB","Composer","GitHub Actions"],
+    url:"https://github.com/ewenpch/game-collection"
+  },
+  {
+    t:"Jeu de pêche", cat:["perso","jeu"],
+    when:"2026", team:"Personnel",
+    d:"Jeu de pêche en 3D sous Godot 4.6. On lance la ligne, le flotteur détecte le type d'eau (tropicale, atlantique, boue, lave) et tire un poisson dans la table de butin correspondante.",
+    pts:["Données en Resources : objets, poissons, cannes, tables de butin pondérées","Inventaire en grille avec objets rotatifs, à la Resident Evil","Flotteur en machine à états : en l'air, dans l'eau, touche, moulinet","Un marchand, des sorts et un mode auto-battler"],
+    stack:["Godot 4.6","GDScript","3D"],
+    url:"https://github.com/poissew/fishing-game"
+  },
+  {
+    t:"Interviou", cat:["perso","jeu"],
+    when:"2026", team:"Personnel",
+    d:"Jeu à la première personne où l'on passe un entretien d'embauche : le recruteur pose ses questions, on manipule les objets du bureau, on gère son stress et on consulte son CV depuis un éventail de cartes.",
+    pts:["Système de dialogue en chaîne avec choix et effet machine à écrire","Objets 3D attrapés à la souris et projetés depuis l'écran"],
+    stack:["Godot 4.6","GDScript","Jolt Physics"],
+    url:null
+  },
+  {
+    t:"Godialogue", cat:["perso","jeu"],
+    when:"En cours", team:"Personnel",
+    d:"Système de dialogue réutilisable pour n'importe quel projet Godot.",
+    pts:["Personnages avec portraits, humeurs, voix et vitesse de texte","Choix multiples et boucles de dialogue","Architecture modulaire en GDScript"],
+    video:"https://youtu.be/TRboJJAAXXs",
+    stack:["Godot","GDScript"],
+    url:null
+  },
+  {
+    t:"Poissechat", cat:["perso"],
+    when:"2026", team:"Personnel",
+    d:"Overlay de stream piloté depuis Discord : une commande envoie une vidéo ou une image, le backend la télécharge et la pousse en temps réel vers une application de bureau.",
+    pts:["Bot discord.js avec commandes slash et salon configurable","Backend Express, Socket.io et MongoDB, téléchargement via yt-dlp","Application Electron + Vue 3, déploiement Docker derrière Caddy en HTTPS"],
+    stack:["Node.js","Express","Socket.io","MongoDB","Electron","Vue 3","Docker"],
+    url:"https://github.com/ewenpch/poissechat"
+  },
+
+
+  {
+    t:"Filmothèque web", cat:["univ"],
+    when:"Juin 2023", team:"ISEN Rennes, en binôme",
+    d:"Application web pour créer et gérer sa propre filmothèque.",
+    pts:[],
+    role:"Backend en C, avec persistance dans un fichier texte",
+    stack:["C"],
+    url:null
+  }
+];
+
+const CATS = [["all","Tous"],["univ","Cours"],["stage","Stage"],["perso","Personnel"],["jeu","Jeux"]];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const card = p => `
+  <article class="card glass${p.big ? " big" : ""}">
+    <div class="meta"><span>${esc(p.when)}</span><span>${esc(p.team)}</span></div>
+    <h3>${esc(p.t)}</h3>
+    <p>${esc(p.d)}</p>
+    ${p.pts.length ? `<ul>${p.pts.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+    ${p.role ? `<div class="role"><b>Ma partie :</b> ${esc(p.role)}</div>` : ""}
+    ${p.todo ? `<p class="todo">${esc(p.todo)}</p>` : ""}
+    <div class="tags">${p.stack.map(s => `<span>${esc(s)}</span>`).join("")}</div>
+    ${p.video ? `<a class="go" href="${esc(p.video)}">Voir la démo vidéo</a>` : ""}
+    ${p.url ? `<a class="go" href="${esc(p.url)}">Voir le code</a>` : `<span class="meta">Dépôt privé</span>`}
+  </article>`;
+
+const grid = document.getElementById("grid");
+const filters = document.getElementById("filters");
+let cur = "all";
+
+const render = () => {
+  const list = cur === "all" ? P : P.filter(p => p.cat.includes(cur));
+  grid.innerHTML = list.map(card).join("");
+  filters.innerHTML = CATS.map(([k, l]) => {
+    const n = k === "all" ? P.length : P.filter(p => p.cat.includes(k)).length;
+    return `<button type="button" class="glass" id="f-${k}" data-k="${k}" aria-pressed="${k === cur}">${l}<small>${n}</small></button>`;
+  }).join("");
+};
+filters.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  cur = b.dataset.k;
+  render();
+  document.getElementById("f-" + cur).focus();
+});
+render();
+
+const S = [
+  {when:"Juil. à août 2026", h:"Stage au LIUM, Laval", p:"Projet européen MIXAP : tests automatisés et onboarding.", now:true},
+  {when:"Depuis sept. 2024", h:"BUT Informatique, IUT de Laval", p:"Parcours Réalisation d'applications, 3e année."},
+  {when:"2022 à 2024", h:"Cycle Informatique et Réseaux, ISEN Rennes", p:"Classe préparatoire intégrée de deux ans."},
+  {when:"Juin 2022", h:"Baccalauréat général, mention Bien", p:"Lycée Joliot-Curie, Rennes. Spécialités NSI, mathématiques, physique-chimie."}
+];
+document.getElementById("steps").innerHTML = S.map(s => `
+  <div class="step glass${s.now ? " now" : ""}">
+    <div class="when">${esc(s.when)}</div>
+    <div><h3>${esc(s.h)}</h3><p>${esc(s.p)}</p></div>
+  </div>`).join("");
+
+const K = [
+  ["Langages","C, C++, Java, Kotlin, PHP, Python, JavaScript, TypeScript, HTML, CSS, GDScript"],
+  ["Web","Vue.js, React, Vite, Node.js, Express, FastAPI, Symfony, WordPress, Bootstrap"],
+  ["Données","MariaDB, SQL Server, SQLite, MongoDB, Redis, RxDB, Supabase"],
+  ["Tests et qualité","Robot Framework, Selenium, Jest, JUnit, pytest, SonarQube, ESLint, Prettier"],
+  ["Outils","Git, GitHub, Docker, Godot, VS Code, suite IntelliJ"],
+  ["Méthodes","Scrum, Kanban, revues de code, GitHub Projects et Issues"]
+];
+document.getElementById("skills").innerHTML = K.map(([h, p]) => `<div class="glass"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
+const glow = e => {
+  const el = e.target.closest(".card,.step,.skills div,.contact,.win");
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  el.style.setProperty("--mx", (e.clientX - r.left) + "px");
+  el.style.setProperty("--my", (e.clientY - r.top) + "px");
+};
+document.addEventListener("pointermove", glow, {passive:true});
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fine = matchMedia("(hover: hover)").matches;
+if (!calm && fine) {
+  const map = document.getElementById("lq-map"), off = document.getElementById("lq-off");
+  let lensEl = null, amt = 0, goal = 0, raf = 0;
+  const tick = () => {
+    amt += (goal - amt) * .12;
+    map.setAttribute("scale", amt.toFixed(1));
+    if (Math.abs(goal - amt) > .2) raf = requestAnimationFrame(tick);
+    else { raf = 0; if (!goal && lensEl) { lensEl.classList.remove("lens"); lensEl = null; } }
+  };
+  const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  document.addEventListener("pointerover", e => {
+    const el = e.target.closest(".card,.step,.skills div,.contact,.win");
+    if (el === lensEl) return;
+    if (lensEl) lensEl.classList.remove("lens");
+    lensEl = el;
+    if (el) { el.classList.add("lens"); goal = 38; } else goal = 0;
+    go();
+  });
+  document.addEventListener("pointermove", e => {
+    if (!lensEl) return;
+    off.setAttribute("dx", (e.clientX * .25).toFixed(1));
+    off.setAttribute("dy", (e.clientY * .25).toFixed(1));
+  }, {passive:true});
+
+  const PILLS = ".btn,.filters button,nav .links a,.status,nav";
+  const squish = e => {
+    const el = e.target.closest(PILLS);
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width - .5) * 2, y = ((e.clientY - r.top) / r.height - .5) * 2;
+    const big = el.tagName === "NAV" ? .25 : 1;
+    el.classList.add("squish", "on");
+    el.style.transform = `translate(${(x * 3 * big).toFixed(2)}px,${(y * 2 * big).toFixed(2)}px) scale(${(1 + Math.abs(x) * .05 * big).toFixed(3)},${(1 + Math.abs(y) * .07 * big - Math.abs(x) * .02 * big).toFixed(3)})`;
+  };
+  document.addEventListener("pointermove", squish, {passive:true});
+  document.addEventListener("pointerout", e => {
+    const el = e.target.closest(PILLS);
+    if (!el || el.contains(e.relatedTarget)) return;
+    el.classList.remove("on");
+    el.style.transform = "";
+  });
+}
+}
+</script>
+</body>
+</html>
